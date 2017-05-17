@@ -8,6 +8,8 @@
   - STS(Spring Tool Suit) 3.8.4
 4. Apache Tomcat
 - Download Tomcat 8 (http://tomcat.apache.org/download-80.cgi)
+- Open Servers view in Eclipse
+  - (Eclipse Menu) Window > Show View > Others... > Servers
 - Add to Tomcat Server in Eclipse
   - (Eclipse Menu) Window > Preferences > Server > Runtime Environment > Add...
 

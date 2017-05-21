@@ -12,6 +12,9 @@
   - (Eclipse Menu) Window > Show View > Others... > Servers
 - Add to Tomcat Server in Eclipse
   - (Eclipse Menu) Window > Preferences > Server > Runtime Environment > Add...
+5. Maria DB
+- Download MariaDB 10.1 (https://downloads.mariadb.org/)
+- Create Database and Insert my data using HeidiSQL
 
 ## Create a new project
 - (Eclipse Menu) New > Spring Framework Legacy > MVC

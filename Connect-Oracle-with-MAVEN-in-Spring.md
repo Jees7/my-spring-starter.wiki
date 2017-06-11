@@ -1,3 +1,64 @@
+# Spring Framework에서 Oracle 연동
+## MAVEN, pom.xml에서 의존성 추가
+- Oracle JDBC6 repository, dependency 추가만으로는 설정이 안되서 repository 추가
+```
+<repositories>
+    <repository>
+        <id>oracle</id>
+        <name>ORACLE JDBC Repository</name>
+        <url>http://maven.jahia.org/maven2</url>
+    </repository>
+</repositories>
+```
+
+- Oracle JDBC driver dependency
+```
+<dependency>
+    <groupId>com.oracle</groupId>
+    <artifactId>ojdbc6</artifactId>
+    <version>12.1.0.2</version>
+</dependency>
+```
+
+- JDBC for Spring dependency
+```
+<dependency>
+   <groupId>org.springframework</groupId>
+   <artifactId>spring-jdbc</artifactId>
+   <version>${org.springframework-version}</version>
+</dependency>
+```
+
+- Database Connection Pool dependency
+```
+<dependency>
+    <groupId>commons-dbcp</groupId>
+    <artifactId>commons-dbcp</artifactId>
+    <version>1.4</version>
+</dependency>
+``` 
+
+## root-context.xml에서 DB정보 입력
+- 데이터베이스 연결
+```
+<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+  <property name="driverClassName" value="oracle.jdbc.driver.OracleDriver"/> 
+  <property name="url" value="jdbc:oracle:thin:@127.0.0.1:1521:xe" /> 
+  <property name="username" value="xeuser"/> <property name="password" value="xeuser"/> 
+</bean>
+```
+
+## web.xml에서 DataSource 참조 설정
+- Context에서 선언된 DataSource를 Web에서 사용할 수 있도록 JNDI 또는 참조 설정
+```
+<resource-ref>
+	<description>My SQL Resource</description> <!-- 리소스 설명 -->
+	<res-ref-name>jdbc/myconn</res-ref-name> <!-- 리소스 이름(JNDI명) -->
+	<res-type>javax.sql.DataSource</res-type> <!-- 리턴 Type -->
+	<res-auth>Container</res-auth> <!-- 관리 계층 -->
+</resource-ref>
+```
+
 # SQLPLUS 실행
 ## 계정 생성하고 권한 부여
 - `SQL> create user [id] identified by [passwd]`

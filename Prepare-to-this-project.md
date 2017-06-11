@@ -15,6 +15,9 @@
 5. Maria DB
 - Download MariaDB 10.1 (https://downloads.mariadb.org/)
 - Create Database and Insert my data using HeidiSQL
+6. Oracle Database 11g Express edition (11gXE)
+- Check to Password for SYS, SYSDB
+- Default port 8080
 
 ## Create a new project
 - (Eclipse Menu) New > Spring Framework Legacy > MVC
